@@ -163,6 +163,15 @@ successful execution require their own inspected workflow and run evidence.
 **Static contract validity and executed formal verification are separate results.**
 A queued, cancelled, inaccessible, or unexecuted hosted job is not a passing result.
 
+## Optional model-to-code correspondence
+
+A consumer may explicitly adopt the proposed [Formal correspondence profile V1](formal-correspondence-profile-v1.md)
+to register its I0–I6 links and their exact, pinned standalone framework.
+This adds a static alignment check and an independently executed correspondence
+gate. It does not waive either required formal lane, infer implementation
+refinement, alter authority, or change current adoption or registry state.
+Consumers without the opt-in table retain the existing V3 contract.
+
 ## Layout
 
 No kernel plane, policy plane, or standard directory skeleton is mandatory in v3.

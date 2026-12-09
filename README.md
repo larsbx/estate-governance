@@ -23,6 +23,8 @@ become v3 compliant through this change.
   from completed proof and model checks.
 - Reviewed consumer adoption. A policy change does not silently change a
   repository's authority, stage, membership, or required CI checks.
+- Optional [formal correspondence profile](docs/architecture/formal-correspondence-profile-v1.md)
+  for reviewed I0–I6 code/model links, without replacing either required formal lane.
 
 There is no prescribed implementation language, canonical-language table, language
 role hierarchy, or mandatory empty kernel directory. A repository may use any
