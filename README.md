@@ -122,3 +122,8 @@ does not execute policy commands or turn skipped tests into passing results.
 The [research-literature review protocol](docs/research/periodic-literature-review-protocol.md)
 remains advisory. Neither it nor an impact-selection plan confers domain
 admission authority.
+
+The [certified finite normalization reference](docs/research/finite-normalization-and-certification.md)
+provides an advisory estate-wide taxonomy of finite reductions, canonical
+representations, exact decision procedures, certificates, and proof-lifting
+obligations. It does not change the v3 contract or consumer adoption requirements.
