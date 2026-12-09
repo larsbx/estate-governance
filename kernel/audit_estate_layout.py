@@ -511,6 +511,102 @@ def validate_authority(data: dict, root: Path) -> None:
             declared_file(root, path, f"boundary {name}.implementation")
 
 
+def validate_correspondence_profile(data: dict, root: Path) -> None:
+    """Optional portable I0–I6 profile. Audit declarations, never execute code.
+
+    This is an extension of the required V3 lanes, not a replacement or a
+    declaration of a successful proof, hosted job, registry or authority state.
+    """
+    formal = data["formalization"]
+    if "correspondence" not in formal:
+        return
+    profile = formal["correspondence"]
+    prefix = "formalization.correspondence"
+    require(isinstance(profile, dict), f"{prefix} must be a table")
+    allowed = {"schema", "manifest", "profile", "mode", "gate", "framework_rev",
+               "framework_pin", "lean_links", "quint_links"}
+    require(set(profile) <= allowed, f"{prefix}: unknown/unsupported fields")
+    require(profile.get("schema") == "estate.formal-correspondence.v1" and
+            profile.get("profile") == "formal-link.manifest.v1", f"{prefix}: unsupported schema/profile")
+    require(profile.get("manifest") == "formal/correspondence/manifest.json",
+            f"{prefix}: canonical manifest path required")
+    require(profile.get("mode") in {"candidate", "enforced"}, f"{prefix}: invalid mode")
+    rev, pin = profile.get("framework_rev"), profile.get("framework_pin")
+    require(REV.fullmatch(str(rev)) and re.fullmatch(r"sha256:[0-9a-f]{64}", str(pin)),
+            f"{prefix}: immutable framework commit and content hash required")
+    dependencies = [d for d in data.get("dep", []) if d.get("id") == "formal-link"]
+    require(len(dependencies) == 1 and dependencies[0].get("rev") == rev and
+            dependencies[0].get("pin") == pin, f"{prefix}: dependency pin mismatch")
+    declared_file(root, profile.get("gate"), f"{prefix}.gate")
+    path = declared_file(root, profile["manifest"], f"{prefix}.manifest", ".json")
+
+    def unique_pairs(pairs):
+        result = {}
+        for key, value in pairs:
+            require(key not in result, f"{prefix}: duplicate JSON key: {key}")
+            result[key] = value
+        return result
+
+    def reject_number(value):
+        fail(f"{prefix}: invalid JSON number: {value}")
+
+    doc = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_pairs,
+                     parse_constant=reject_number)
+    require(isinstance(doc, dict) and doc.get("schema") == profile["profile"],
+            f"{prefix}: manifest schema mismatch")
+    require(doc.get("repository") == data["repo"]["slug"], f"{prefix}: manifest repository mismatch")
+    links = doc.get("links")
+    require(isinstance(links, dict) and links, f"{prefix}: no declared links")
+    for link_id, link in links.items():
+        require(re.fullmatch(r"[a-z][a-z0-9_]*(?:[.][a-z][a-z0-9_]*)+", link_id) and
+                isinstance(link, dict), f"{prefix}: invalid link identity or declaration")
+        require(type(link.get("reviewed")) is bool and
+                link.get("stage") in ("I0", "I1", "I2", "I3", "I4", "I5", "I6"),
+                f"{prefix}: invalid link stage or review state")
+        if profile["mode"] == "enforced":
+            require(link["reviewed"] and link["stage"] in ("I3", "I4", "I5", "I6"),
+                    f"{prefix}: enforced link {link_id} has no admitted replay")
+            for impl in nonempty_strings(link.get("implementation_paths"), f"{prefix}.{link_id}.implementation_paths"):
+                declared_file(root, impl, f"{prefix}.{link_id}.implementation")
+    if profile["mode"] == "candidate":
+        require("lean_links" not in profile and "quint_links" not in profile,
+                f"{prefix}: candidate mode cannot certify obligation mappings")
+        return
+    # Enforced mode names *all* declared V3 obligations explicitly. Path and
+    # declaration matching are necessary structural checks, not semantic proof.
+    covered_impl = set()
+    for link in links.values():
+        covered_impl.update(link["implementation_paths"])
+    require(set(formal["implementation_paths"]) <= covered_impl,
+            f"{prefix}: missing declared implementation coverage")
+    for lane in ("lean", "quint"):
+        mapping = profile.get(lane + "_links")
+        require(isinstance(mapping, dict) and set(mapping) == set(formal[lane]["obligations"]),
+                f"{prefix}: {lane} mapping must cover exactly the V3 obligation inventory")
+        for obligation, link_id in mapping.items():
+            require(isinstance(link_id, str) and link_id in links,
+                    f"{prefix}: missing link for {lane} obligation {obligation}")
+            link = links[link_id]
+            if lane == "lean":
+                lean = link.get("lean", {})
+                require(isinstance(lean, dict) and link["stage"] == "I6", f"{prefix}: {obligation} needs I6")
+                named = set()
+                for field in ("theorems", "witnesses", "controls"):
+                    named.update(nonempty_strings(lean.get(field), f"{prefix}.{link_id}.lean.{field}"))
+                sources = nonempty_strings(lean.get("sources"), f"{prefix}.{link_id}.lean.sources")
+                require(obligation in named and bool(set(sources) & set(formal[lane]["sources"])),
+                        f"{prefix}: unrelated Lean declaration or sources for {obligation}")
+            else:
+                model = link.get("model", {})
+                require(isinstance(model, dict) and model.get("kind") == "quint",
+                        f"{prefix}: {obligation} needs a Quint link")
+                named = model.get("properties", [model.get("invariant")])
+                sources = nonempty_strings(model.get("sources"), f"{prefix}.{link_id}.model.sources")
+                require(isinstance(named, list) and obligation in named and
+                        bool(set(sources) & set(formal[lane]["sources"])),
+                        f"{prefix}: unrelated Quint property or sources for {obligation}")
+
+
 def validate_formalization(data: dict, root: Path) -> None:
     """Check required declarations and artifacts; never pretend to execute or prove them."""
     formal = data.get("formalization", {})
@@ -551,6 +647,7 @@ def validate(data: dict, root: Path = ROOT) -> None:
     else:
         validate_authority(data, root)
         validate_formalization(data, root)
+        validate_correspondence_profile(data, root)
     entrypoints = ["ARCHITECTURE.md"] + ([CONTRACTS[data["version"]]] if repo["slug"] == GOVERNANCE_REPOSITORY else [])
     for required in entrypoints:
         require((root / required).is_file(), f"missing architecture entrypoint: {required}")

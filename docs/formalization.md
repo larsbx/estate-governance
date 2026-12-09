@@ -125,3 +125,9 @@ estate-wide v3 adoption, or theorem/declaration/deployment admission authority.
 Every adopter must supply its own scoped Lean and Quint obligations and
 execution evidence. Files or a passing static manifest audit alone do not meet
 the execution requirement.
+
+The optional formal correspondence profile adds structural inventory/pin and
+declared-scope checks to the Python layout auditor. Those checks are covered
+by independent conformance tests; the existing abstract evidence-lifecycle
+theorems do not prove that new parser or its consumer's implementation.
+No obligation evidence is transferred solely by the optional profile.

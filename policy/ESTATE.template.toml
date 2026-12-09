@@ -57,6 +57,18 @@ sources = ["formal/quint/boundary.qnt"]
 toolchain = "@informalsystems/quint@0.33.1"
 obligations = ["evidenceGateInv", "validTraceTest"]
 
+# Optional additive formal-link profile. See the profile contract for
+# candidate vs enforced mode, exact dependency pins and complete mappings.
+# Do not declare it until reviewing the consumer's real artifacts.
+# [formalization.correspondence]
+# schema = "estate.formal-correspondence.v1"
+# profile = "formal-link.manifest.v1"
+# manifest = "formal/correspondence/manifest.json"
+# gate = "tools/check_correspondence.py"
+# mode = "candidate"
+# framework_rev = "<exact commit>"
+# framework_pin = "sha256:<executable-package digest>"
+#
 [principles]
 ordering = ["authority", "domain"]
 disagreement = "fail_closed"
