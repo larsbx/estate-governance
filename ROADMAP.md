@@ -114,3 +114,22 @@ branches' absence from inspected main sources. BKS1–BKS6 track reconciliation,
 admitted governance inputs, automatic delivery, current authority checks,
 Biz-kit browser acceptance and Lean/Quint correspondence. This contributes
 to F2, F5 and G9 with source-specific evidence and explicit remaining work.
+
+## Master integration programme (v1)
+
+[DR-0007](docs/decisions/DR-0007-master-integration-programme.md) establishes
+the [programme graph](policy/integration/programme.json), the
+[evidence protocol](policy/integration/evidence-protocol.md), the
+[SOP](policy/integration/SOP.md) and the generated
+[TaskCore blueprint](policy/integration/blueprint.json). The graph is a
+target contract/dependency inventory, not a statement of deployed wiring.
+The twelve milestones include I0–I6 extraction, BKS1–BKS6, CI impact and
+legacy writer retirement; each names Lean, Quint, runtime and independent
+review criteria. The existing F/G/BKS obligations stay open until their
+source-specific evidence establishes closure. Work is not started merely by
+committing these files.
+
+Run `python kernel/integration_programme.py` to reject graph cycles,
+dangling/duplicate references, incomplete obligations and blueprint drift.
+See the [integration architecture](docs/architecture/master-integration-programme-v1.md)
+for the adoption and evidence trust boundaries.

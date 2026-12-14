@@ -24,5 +24,7 @@ jobs:
         run: python tools/render_adopters.py --check
       - name: Validate versioned impact policy (no selective test execution yet)
         run: python kernel/ci_impact_policy.py --root . --check
+      - name: Validate master programme and generated TaskCore blueprint
+        run: python kernel/integration_programme.py
       - name: Test repository-local and estate-wide governance
         run: python -m pytest
