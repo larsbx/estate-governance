@@ -81,7 +81,7 @@ acceptance_authority = true
 
 [[boundary]]
 id = "estate-contract-validation"
-implementation = ["kernel/audit_estate_layout.py", "kernel/audit_estate_registry.py", "kernel/ci_impact_policy.py"]
+implementation = ["kernel/audit_estate_layout.py", "kernel/audit_estate_registry.py", "kernel/ci_impact_policy.py", "kernel/integration_programme.py"]
 contract = "docs/architecture/estate-repository-template-v3.md"
 
 [formalization]

@@ -127,3 +127,7 @@ The [certified finite normalization reference](docs/research/finite-normalizatio
 provides an advisory estate-wide taxonomy of finite reductions, canonical
 representations, exact decision procedures, certificates, and proof-lifting
 obligations. It does not change the v3 contract or consumer adoption requirements.
+
+## Master integration programme
+
+See the [versioned programme and formal roadmap](docs/architecture/master-integration-programme-v1.md). The central graph and generated TaskCore blueprint are planning artifacts; no consumer or live task is adopted implicitly.
