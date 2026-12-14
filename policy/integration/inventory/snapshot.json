@@ -1,0 +1,625 @@
+{
+  "schema": "estate.integration-inventory.v1",
+  "programme_sha256": "85cb09229b0ff71e9c2642448d2db10ca460b85b153fc521e169f20939bb6c40",
+  "repositories": {
+    "larsbx/estate-governance": {
+      "status": "public-source-observed",
+      "commit": "730c8d4f2e0aff225fdbe8ae5ec22aba7352cd8b",
+      "tree": "cea42ce461d5ae46a9c90947a427e329e2f73d29",
+      "root_manifest": "present",
+      "blobs": {
+        "ESTATE.toml": {
+          "blob": "64e8710114f171b95c5971c6f852874f2732058f",
+          "sha256": "dbd4ec99fd42b495681f76a6fee320f6ff9bf6af618723380e9f0560d6a4137c"
+        },
+        "policy/integration/programme.json": {
+          "blob": "99f659ce2fdc7935e7e4da09c803f0edbf33677d",
+          "sha256": "85cb09229b0ff71e9c2642448d2db10ca460b85b153fc521e169f20939bb6c40"
+        },
+        "kernel/integration_programme.py": {
+          "blob": "dae5a6fc5718ee7855d7dcaefec9ce063e8a65ee",
+          "sha256": "4abf0b74e90d984a9ce2d57a0e793c968d1c069c2de7484daa2ec7ea766caac8"
+        },
+        "formal/lean/lean-toolchain": {
+          "blob": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5",
+          "sha256": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b"
+        },
+        "formal/quint/package-lock.json": {
+          "blob": "8d34c36329790c0e62a896ae1684d2b6ec87b2fe",
+          "sha256": "5bf58f044f3e76a3bb0b8c490622aca57ddabaae5c2738ab8f501cd559e7f087"
+        },
+        "policy/estate-registry.toml": {
+          "blob": "1e8a8bd12e83afa2435c383cdc9db6b6967b091b",
+          "sha256": "e555d1abfd27423797fe3f1a813e53e8fe313e6a1fc1a751ceb595201f7d5054"
+        }
+      }
+    },
+    "larsbx/biz-kit": {
+      "status": "public-source-observed",
+      "commit": "7493f47034bd02dbd63bd555e25317aabfd866d2",
+      "tree": "069cf3dd48c3781a9c7a31db508240255a175fbe",
+      "root_manifest": "absent",
+      "blobs": {
+        "apps/keel/README.md": {
+          "blob": "10a49eb3a2b1f1892fb9defadd5e05fda3410d29",
+          "sha256": "cd5bbb1c0d3bc7c8a72284ab77cd852b130c88a8ac9c3c282613926479a58254"
+        },
+        "apps/keel/lib/keel/decision.ex": {
+          "blob": "5064abc54b309a7b84faed531a9a330f32c96a73",
+          "sha256": "fad21bdbe72a8fcb04397fd69f2de900b89cfd3fb0cc2adc0a88db08b61771a4"
+        },
+        "apps/keel/mix.exs": {
+          "blob": "52ef5d73c191ecf53544438ff40c4a768136ba7f",
+          "sha256": "8152fb2476d49e3692843e8a20b0f7be6b48c3c5fb3bf0f968043a99146fff26"
+        },
+        "apps/task_core/README.md": {
+          "blob": "0d2c8423441be5307d2ad549b9a09af24ea87d65",
+          "sha256": "83a098b17bc0b35938b1bbbde2dc1e5c391c97b98076e752f6e22a11f381ca04"
+        },
+        "apps/task_core/lib/task_core/blueprint/readiness_contract.ex": {
+          "blob": "6e930c722045ef532f71dfd4d7ff7e9366e7c1bf",
+          "sha256": "667b51271ead3229427d51065ef784e2d2f8366e1f6781cd4ad857b5e0d4e343"
+        },
+        "apps/task_core/priv/estate_integration/source-pin.json": {
+          "blob": "d1af0e7afabd484bbbc39f5e911bb4865eb0d53d",
+          "sha256": "4180689af51c81a4159385f01b369cf214220f53b5ba23a1e20d58e3066a6540"
+        },
+        "apps/task_core/mix.exs": {
+          "blob": "e3fec634dc4e1c5c7cedf41732326a16385c9280",
+          "sha256": "934fd8cd8afcd3711bfdd46405663c606f6cac9d6dfc54a8014e37167b282579"
+        },
+        "apps/coop_substrate/README.md": {
+          "blob": "5ca12cafe8c7187bbc4ffbd6aa2662e1cc0fc0b9",
+          "sha256": "5981dd2d60ab6871a3a6b1ae82ee163c67b5cace7c08a03d947b72f7df1d45ff"
+        },
+        "apps/coop_substrate/lib/coop_substrate/agent_launch_admission.ex": {
+          "blob": "4eebba5bdf6919e70cf66553ee01eee0096d1092",
+          "sha256": "fdb57251efb6e4d9afa21997046a34fcf904a8b77b4be171aa939797b4d2cdaa"
+        },
+        "apps/coop_substrate/lib/coop_substrate/artifact_custody.ex": {
+          "blob": "e4a68fcde842b4a78458016cb53c70f5cb86047f",
+          "sha256": "571f44fdcef46375077c84d90fbac32d3debf469088abbf4ffc7c7fadd4250c5"
+        },
+        "apps/coop_substrate/mix.exs": {
+          "blob": "7212532386211144032f281030b0f827d7e3634b",
+          "sha256": "fb5a7a7287939b843cc96d3b2ae9d41427236a63f3c08afabd41b69fe550b68f"
+        },
+        "apps/agent_core/README.md": {
+          "blob": "910e4bd52d6a5b401fa234974db0fb5cec7640df",
+          "sha256": "eb3b09934ceaa1df30323bc1dcc73b788d1241e61db5d996afd9f2b27e7edbbd"
+        },
+        "apps/agent_core/lib/agent_core/profiles.ex": {
+          "blob": "5805f22b45c7c3089ded5b187ac769361c1d7660",
+          "sha256": "e37cce3f4a29499ede685ca604e68e479f6a42770e54f5ee01caee571ea10e4a"
+        },
+        "apps/agent_core/lib/agent_core/attempts.ex": {
+          "blob": "0acd0a4eb0f5885c0b565c9e3248d862d1b9072f",
+          "sha256": "8fb9e9964914bc29814c5059d6979372ccf1203e163194c3741157871379192c"
+        },
+        "apps/agent_core/mix.exs": {
+          "blob": "37fe2dec1ca6c7ffc3695eec36e49c937f63d73a",
+          "sha256": "e1b567287195433cc826ea82a8ddd7c5568b7a7679fbebdaa7771163ceb4f608"
+        },
+        "apps/agent_ops_store/lib/agent_ops_store/coordinator.ex": {
+          "blob": "d7f4c578847b0b99cd9bfd3909046fe76b010bfa",
+          "sha256": "f76f6d3b26eca203f758c7b09acd5dcc29ade434ba79b86903e8cd6f6b59d324"
+        },
+        "apps/agent_ops_store/lib/agent_ops_store/event_replay.ex": {
+          "blob": "2c2c582d8e4e2105d81c83189f28451b10354fb3",
+          "sha256": "72dd3b89e2e4e9b8714e1d9876f33b163cb0eb17b737920e71144b2e6be4aa83"
+        },
+        "apps/agent_ops_store/mix.exs": {
+          "blob": "562dc88ebae1b15c3b0b9463527a67040071e7cb",
+          "sha256": "d0d78b2ac6571c56093fce4bbd6ae21bfa9fe4a910b14b8eecfb6bbe3a97a487"
+        },
+        "apps/proof_bank_core/README.md": {
+          "blob": "aa75506560831b7786387c26fb71d3ce5cb0b55d",
+          "sha256": "622ad7147fba51c4ec82d41703412a5404b6ec8b2c42a0c7036089db0e936aa4"
+        },
+        "apps/proof_bank_core/lib/proof_bank_core.ex": {
+          "blob": "6e61648ee1ea23ae2f938b1af64d6e45725db4aa",
+          "sha256": "2b0fec12c81a08e1b6f8b2bc341f5836e35587fd404abdd86e0ffc807072f905"
+        },
+        "apps/proof_bank_core/mix.exs": {
+          "blob": "29334aaa1e90e7f974ca3ce5a468214f2b1860ec",
+          "sha256": "6d880aaaf34e2cf76bd03b840098ab44c750e921df05fadad3aae967576dcf3a"
+        },
+        "apps/spruce_goose/README.md": {
+          "blob": "5b91915cf8b64692a72e89f096b76e273811b7ca",
+          "sha256": "ca0990007c7f1d4eabfac29e99af7e861576025194fd982c14453a588c11a8cd"
+        },
+        "apps/spruce_goose/mix.exs": {
+          "blob": "d90cbb3bc2ae0d10fee9e0d658236548a73f3bcb",
+          "sha256": "3e6acd4c0c08049d197962ff423602c5554427002b273317c5ba542cb546f958"
+        },
+        "apps/coop_substrate/lib/coop_substrate/legacy_parity.ex": {
+          "blob": "dbee8d5fc15f44bfab0fe7ecbc78f44c9bdba70d",
+          "sha256": "f9004faa45b499cdbc64ace064d783643f6af643c6304eb3c549ee40c6902189"
+        },
+        "mix.exs": {
+          "blob": "f542232d8b4a29652c9676a7011a308b5e7fa0c7",
+          "sha256": "6e22feba745e58f815bb6e5f564cbf6030976f05dbc72cf106dea877a0802056"
+        },
+        "mix.lock": {
+          "blob": "0a6d3acaaaabfcd99897ca3ded683d5726c7277d",
+          "sha256": "7243a035af2de4f89770751de698387d004dbb9d5d27a4fce3f12fc4c9fa0ad7"
+        },
+        ".tool-versions": {
+          "blob": "c92693ee30cc47e1b1a34acb4ac085c03561f895",
+          "sha256": "da71f98aa4cbd6a35ddaaef933a7042e552390b2ad7eee9bee47148d2d0e4519"
+        }
+      }
+    },
+    "larsbx/spruce-goose": {
+      "status": "public-source-observed",
+      "commit": "99610c02c822eb3db34ef340210a3d313870f88d",
+      "tree": "a8abb26d3c9077c05c26ffb43b789f0a393b4a30",
+      "root_manifest": "absent",
+      "blobs": {
+        "README.md": {
+          "blob": "5d745c9df49bfa2e5bf03a16777b5d9ebad21e9f",
+          "sha256": "5e881d12ea20181f18ff0bbb65c044396cada849641b6af46872121da42bc096"
+        },
+        "spec/supervisor.qnt": {
+          "blob": "dd77feb2c760278d1907285b1b8bd5d524fc9ce0",
+          "sha256": "351e10a9e9b2a1a23af1dfa61f633acb6f600e1054af5a595b1f5b6bbc90d94f"
+        },
+        "src/core.goose": {
+          "blob": "87650bf4dff8c7f0a0fb272d9533c833ebbd61ef",
+          "sha256": "4483d98049760f37cde003b894e890c0424c538dec566cde4cb66b62e9dd4567"
+        },
+        "src/shell.goose": {
+          "blob": "d113d6b8ba2a06104f5a6889ec17253b81bdddd3",
+          "sha256": "66ba2e50934cc2d699086657808b0d1b03a21f05e45f4c505063e07ec924a19e"
+        },
+        "src/wire.goose": {
+          "blob": "4684a311e0c48c8090a8c307a2c8a7aeac6bb4b0",
+          "sha256": "aa652385e19dfa4001331b02806e6b9d207ddf7e4e078481fb8da0892c9fb355"
+        },
+        "Makefile": {
+          "blob": "a4c82460ebe307ecf3eaa455529f96ec6f4954dd",
+          "sha256": "2f1a264dfe5d886446f77001ec5e3a5b4cae80a29e97f1601dce0581891d59e9"
+        },
+        "spec/package-lock.json": {
+          "blob": "1e3b905ee6f10c080fbc8aca05b723b6dbc28514",
+          "sha256": "5cd67bb23700b3a046ad0414b82a921a2fc05c64e8208713cfcd2a458cbca304"
+        },
+        "spec/quint-tools.json": {
+          "blob": "f9925bc4a0a1e3d3a72af38612e82a8a9a12533c",
+          "sha256": "251c7c034a7027c3408f7ba39e4b3e4c88e12f94dd3d7836b0c0ae695d9648ae"
+        },
+        "spec/apalache-pin.json": {
+          "blob": "aaafd211c2e0dcedbf8b941dd6d7224f8a7fd1a9",
+          "sha256": "c8c211242227306a57e3ce7ca959204bed6fca64f0f37cea9ab0762b529779b1"
+        }
+      }
+    },
+    "larsbx/dev-ops": {
+      "status": "restricted"
+    },
+    "larsbx/ship": {
+      "status": "restricted"
+    },
+    "larsbx/native-deployment-control-plane": {
+      "status": "restricted"
+    },
+    "larsbx/the-bridge": {
+      "status": "public-source-observed",
+      "commit": "173af0b6138ca29b741a529d4e27394f730c950a",
+      "tree": "12a5b920c2e5260e82d1a47f8ee7b470eb116091",
+      "root_manifest": "absent",
+      "blobs": {
+        "README.md": {
+          "blob": "ece1f20e991d5afe582d9b6b49f3a59be72c0de3",
+          "sha256": "fc8f68320edb32acde7b9975b5b20075542b98e50661026894015c2ba5ed0a1b"
+        },
+        "frontend/src/lib/server/ship.js": {
+          "blob": "37e43958d0ecef67a6a1186e6fccbb52014ab480",
+          "sha256": "cb752a78577daaa045e5f670a1edb1646deb68b3f883c78fbc6f25be979cb3b6"
+        },
+        "lib/bridge/web/router.ex": {
+          "blob": "5f527c0b1390f6ce65ff2daec48fcb7516bc8a3b",
+          "sha256": "0af8cd09c02fcadd3fa57b35aa5956a518ec65f4220cda9fbf39a6d923e2f2a3"
+        },
+        "mix.lock": {
+          "blob": "c23db7a32faa3e08cadf562062c9d7ca2070197a",
+          "sha256": "afb27508d66892bd1237d73eab7b7768c8ffe63f54742b2e2f47d185e7307d45"
+        },
+        "mix.exs": {
+          "blob": "94cdab890fde64ae0b1248c3a6691d98790344b9",
+          "sha256": "35ab16652f8b377b4446049005d3b8a0324ac850e5f01849b029a1b2cdaa4d46"
+        },
+        "frontend/package-lock.json": {
+          "blob": "df96de0ef9b93d15a4685052e685957dcca38538",
+          "sha256": "b82f8b178a22b4cd972faf69cf556608a1a2acba04f52f99fbd062e4bbff970f"
+        }
+      }
+    }
+  },
+  "components": {
+    "estate_governance": {
+      "source_scope": "public-source-observed",
+      "deployment": "hold-unobserved",
+      "authority": "not-admitted",
+      "observation": "Public v3 standards and programme validator; candidate policy, not deployment authority."
+    },
+    "keel": {
+      "source_scope": "public-source-observed",
+      "deployment": "hold-unobserved",
+      "authority": "not-admitted",
+      "observation": "Pure organizational decision kernel and exact scoped decision contract; host admission separate."
+    },
+    "task_core": {
+      "source_scope": "public-source-observed",
+      "deployment": "hold-unobserved",
+      "authority": "not-admitted",
+      "observation": "Source-bound blueprint and readiness contract, including merged integration source pin; no live project observed."
+    },
+    "coop_substrate": {
+      "source_scope": "public-source-observed",
+      "deployment": "hold-unobserved",
+      "authority": "not-admitted",
+      "observation": "Signed ledger admission and artifact custody source; no production ledger inspected."
+    },
+    "agent_core": {
+      "source_scope": "public-source-observed",
+      "deployment": "hold-unobserved",
+      "authority": "not-admitted",
+      "observation": "Engine-neutral profiles and attempts; hosted runtime not established by declarations."
+    },
+    "agent_ops_store": {
+      "source_scope": "public-source-observed",
+      "deployment": "hold-unobserved",
+      "authority": "not-admitted",
+      "observation": "Staging coordinator and replay; trusted host supplies grants/context, uncertain recovery blocks."
+    },
+    "proof_bank": {
+      "source_scope": "public-source-observed",
+      "deployment": "hold-unobserved",
+      "authority": "not-admitted",
+      "observation": "Inert candidate blueprint compiler; no extension or theorem acceptance follows."
+    },
+    "spruce_worker": {
+      "source_scope": "public-source-observed",
+      "deployment": "hold-unobserved",
+      "authority": "not-admitted",
+      "observation": "Standalone worker supervisor and model; bounded checks separate from durable cross-store execution."
+    },
+    "legacy_spruce": {
+      "source_scope": "public-source-observed",
+      "deployment": "hold-unobserved",
+      "authority": "not-admitted",
+      "observation": "Legacy application and read-only parity path retained; retirement/fence not verified."
+    },
+    "graft": {
+      "source_scope": "restricted-hold",
+      "deployment": "hold-unobserved",
+      "authority": "not-admitted",
+      "observation": "Restricted source evidence must be retained and replayed in an authorized private boundary."
+    },
+    "devgate": {
+      "source_scope": "restricted-hold",
+      "deployment": "hold-unobserved",
+      "authority": "not-admitted",
+      "observation": "Restricted source evidence must be retained and replayed in an authorized private boundary."
+    },
+    "ship": {
+      "source_scope": "restricted-hold",
+      "deployment": "hold-unobserved",
+      "authority": "not-admitted",
+      "observation": "Restricted source evidence must be retained and replayed in an authorized private boundary."
+    },
+    "native_deployment": {
+      "source_scope": "restricted-hold",
+      "deployment": "hold-unobserved",
+      "authority": "not-admitted",
+      "observation": "Restricted source evidence must be retained and replayed in an authorized private boundary."
+    },
+    "bridge": {
+      "source_scope": "public-source-observed",
+      "deployment": "hold-unobserved",
+      "authority": "not-admitted",
+      "observation": "Operator-facing application and Ship client source; no scoped deployment handoff exercised."
+    },
+    "publication": {
+      "source_scope": "external-hold",
+      "deployment": "hold-unobserved",
+      "authority": "not-admitted",
+      "observation": "External dependency named by programme; no current operator inventory or independent receipt available."
+    },
+    "infrastructure": {
+      "source_scope": "external-hold",
+      "deployment": "hold-unobserved",
+      "authority": "not-admitted",
+      "observation": "External dependency named by programme; no current operator inventory or independent receipt available."
+    },
+    "channels": {
+      "source_scope": "external-hold",
+      "deployment": "hold-unobserved",
+      "authority": "not-admitted",
+      "observation": "External dependency named by programme; no current operator inventory or independent receipt available."
+    }
+  },
+  "interfaces": [
+    {
+      "producer": "task_core",
+      "consumer": "agent_core",
+      "status": "target-unverified"
+    },
+    {
+      "producer": "coop_substrate",
+      "consumer": "agent_ops_store",
+      "status": "target-unverified"
+    },
+    {
+      "producer": "agent_ops_store",
+      "consumer": "spruce_worker",
+      "status": "target-unverified"
+    },
+    {
+      "producer": "spruce_worker",
+      "consumer": "agent_ops_store",
+      "status": "target-unverified"
+    },
+    {
+      "producer": "proof_bank",
+      "consumer": "task_core",
+      "status": "target-unverified"
+    },
+    {
+      "producer": "graft",
+      "consumer": "devgate",
+      "status": "target-unverified"
+    },
+    {
+      "producer": "spruce_worker",
+      "consumer": "devgate",
+      "status": "target-unverified"
+    },
+    {
+      "producer": "devgate",
+      "consumer": "coop_substrate",
+      "status": "target-unverified"
+    },
+    {
+      "producer": "coop_substrate",
+      "consumer": "ship",
+      "status": "target-unverified"
+    },
+    {
+      "producer": "ship",
+      "consumer": "native_deployment",
+      "status": "target-unverified"
+    },
+    {
+      "producer": "native_deployment",
+      "consumer": "ship",
+      "status": "target-unverified"
+    },
+    {
+      "producer": "ship",
+      "consumer": "bridge",
+      "status": "target-unverified"
+    },
+    {
+      "producer": "graft",
+      "consumer": "publication",
+      "status": "target-unverified"
+    },
+    {
+      "producer": "infrastructure",
+      "consumer": "devgate",
+      "status": "target-unverified"
+    },
+    {
+      "producer": "infrastructure",
+      "consumer": "native_deployment",
+      "status": "target-unverified"
+    },
+    {
+      "producer": "channels",
+      "consumer": "agent_core",
+      "status": "target-unverified"
+    },
+    {
+      "producer": "legacy_spruce",
+      "consumer": "task_core",
+      "status": "target-unverified"
+    }
+  ],
+  "ranks": {
+    "components": {
+      "order": [
+        "channels",
+        "estate_governance",
+        "infrastructure",
+        "publication",
+        "graft",
+        "keel",
+        "legacy_spruce",
+        "native_deployment",
+        "ship",
+        "spruce_worker",
+        "task_core",
+        "agent_core",
+        "bridge",
+        "coop_substrate",
+        "devgate",
+        "proof_bank",
+        "agent_ops_store"
+      ],
+      "edges": [
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          1,
+          15
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          13,
+          16
+        ]
+      ]
+    },
+    "tasks": {
+      "order": [
+        "inventory",
+        "evidence",
+        "induction",
+        "source",
+        "worker",
+        "agent",
+        "ci",
+        "cutover",
+        "release",
+        "deployment",
+        "vertical",
+        "rollout"
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ]
+      ]
+    }
+  }
+}

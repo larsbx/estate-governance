@@ -32,6 +32,30 @@ AUDITED_LEAN = REQUIRED_LEAN | {
     "EstateFormal.record_lean_invalidates", "EstateFormal.record_quint_invalidates",
     "EstateFormal.initial_safe", "EstateFormal.verification_does_not_grant_authority",
 }
+INVENTORY_LEAN = {
+    "InventoryFormal.accepted_edge",
+    "InventoryFormal.unknown_source_refused",
+    "InventoryFormal.unknown_target_refused",
+    "InventoryFormal.path_increases",
+    "InventoryFormal.cycle_refused",
+    "InventoryFormal.observation_invalidates_review",
+    "InventoryFormal.incomplete_not_ready",
+    "InventoryFormal.review_requires_current",
+    "InventoryFormal.step_preserves_authority",
+    "InventoryFormal.reachable_preserves_authority",
+    "InventoryFormal.step_preserves_review_safety",
+    "InventoryFormal.reachable_review_safe",
+    "InventoryVectors.components_certificate",
+    "InventoryVectors.tasks_certificate",
+}
+INVENTORY_QUINT = {
+    "unknownHoldTest",
+    "observedNotReviewedTest",
+    "reviewedWitnessTest",
+    "driftInvalidatesTest",
+    "inaccessibleInvalidatesTest",
+    "recoveryRequiresReviewTest",
+}
 QUINT_TESTS = {
     "missingEvidenceTest", "bothChecksTest", "singleLaneTest", "staleSourceTest",
     "stalePolicyTest", "failedResultTest", "queuedResultTest", "authorityPreservedTest",
@@ -111,10 +135,12 @@ def configuration(root: Path) -> dict:
     for value in spec["implementation_paths"]:
         local_path(root, value)
     for lane, toolchain, sources, required, supported in [
-        ("lean", LEAN_TOOLCHAIN, {"formal/lean/EstateFormal.lean", "formal/lean/Audit.lean"},
-         REQUIRED_LEAN, AUDITED_LEAN),
-        ("quint", QUINT_TOOLCHAIN, {"formal/quint/EstateFormal.qnt"},
-         REQUIRED_QUINT, QUINT_TESTS | {"safety"}),
+        ("lean", LEAN_TOOLCHAIN, {"formal/lean/EstateFormal.lean", "formal/lean/Audit.lean",
+                           "formal/lean/InventoryFormal.lean", "formal/lean/InventoryVectors.lean",
+                           "formal/lean/AuditInventory.lean"},
+         REQUIRED_LEAN | INVENTORY_LEAN, AUDITED_LEAN | INVENTORY_LEAN),
+        ("quint", QUINT_TOOLCHAIN, {"formal/quint/EstateFormal.qnt", "formal/quint/InventoryFormal.qnt"},
+         REQUIRED_QUINT | INVENTORY_QUINT, QUINT_TESTS | INVENTORY_QUINT | {"safety"}),
     ]:
         row = spec[lane]
         if row["toolchain"] != toolchain or set(row["sources"]) != sources:
@@ -199,6 +225,18 @@ def require_counterexample(record: dict, text: str, trace_path: Path) -> None:
         raise RuntimeError("unsafe verification trace is not the declared missing-evidence counterexample")
 
 
+def require_inventory_counterexample(record: dict, text: str, path: Path) -> None:
+    if record["exit_code"] != 1 or "[violation] Found an issue" not in text or "error: Invariant violated" not in text:
+        raise RuntimeError("inventory unsafe review did not produce the designated invariant violation")
+    states = json.loads(path.read_text()).get("states", [])
+    if len(states) != 2:
+        raise RuntimeError("inventory unsafe review needs two-state witness")
+    before, after = states[0]["s"], states[1]["s"]
+    expected = {"source": {"#bigint": "0"}, "covered": False, "reviewed": {"#bigint": "-1"}, "authority": False}
+    if before != expected or after != dict(expected, reviewed={"#bigint": "0"}):
+        raise RuntimeError("inventory counterexample not the designated uncovered review")
+
+
 def tool_fingerprint(lean: Path, quint: Path, node: Path) -> list[dict]:
     return [{"tool": name, "path": str(path), "sha256": sha256(path)}
             for name, path in (("lean", lean), ("quint_cli", quint), ("node", node))]
@@ -221,7 +259,8 @@ def execute_checks(root: Path, output: Path, receipt: dict) -> None:
                              "quint_backend": "typescript", "files": tool_fingerprint(lean, quint, node)}
     with tempfile.TemporaryDirectory(prefix="estate-formal-") as folder:
         build = Path(folder)
-        for name in ("EstateFormal.lean", "Audit.lean"):
+        for name in ("EstateFormal.lean", "Audit.lean", "InventoryFormal.lean",
+                     "InventoryVectors.lean", "AuditInventory.lean"):
             shutil.copyfile(root / "formal/lean" / name, build / name)
         env = dict(os.environ, LEAN_PATH=str(build))
         run_command([str(lean), "-o", str(build / "EstateFormal.olean"), "EstateFormal.lean"],
@@ -232,6 +271,16 @@ def execute_checks(root: Path, output: Path, receipt: dict) -> None:
         receipt["lean"] = {"status": "passed", "required_theorems": sorted(AUDITED_LEAN),
                            "required_theorem_axioms": [], "namespace_support_axiom_allowlist": ["propext"],
                            "compiled_model_sha256": sha256(build / "EstateFormal.olean")}
+        run_command([str(lean), "-o", str(build / "InventoryFormal.olean"), "InventoryFormal.lean"],
+                    build, output, receipt, "inventory-lean-build", env=env)
+        run_command([str(lean), "-o", str(build / "InventoryVectors.olean"), "InventoryVectors.lean"],
+                    build, output, receipt, "inventory-lean-vectors", env=env)
+        inv_audit = run_command([str(lean), "AuditInventory.lean"], build, output, receipt,
+                                "inventory-lean-audit", env=env)
+        if "Inventory axiom audit passed: 14 required theorems without axioms" not in inv_audit:
+            raise RuntimeError("inventory Lean axiom audit incomplete")
+        receipt["inventory"] = {"lean": {"status": "passed", "theorems": sorted(INVENTORY_LEAN),
+                                          "axioms": [], "vector_object_sha256": sha256(build / "InventoryVectors.olean")}}
     cwd = root / "formal/quint"
     run_command([str(quint), "typecheck", "EstateFormal.qnt"], cwd, output, receipt, "quint-typecheck")
     tests = run_command([str(quint), "test", "EstateFormal.qnt", "--backend=typescript", "--max-samples=1",
@@ -256,6 +305,30 @@ def execute_checks(root: Path, output: Path, receipt: dict) -> None:
                         "negative_control": {"step": "unsafeStep", "expected_exit_code": 1,
                                              "trace": trace_path.name, "sha256": sha256(trace_path),
                                              "witnessed": True}}
+    # Ensure the audited concrete vectors exactly match the reviewed programme.
+    run_command([sys.executable, "kernel/integration_inventory.py"], root, output, receipt,
+                "inventory-source-vectors")
+    run_command([str(quint), "typecheck", "InventoryFormal.qnt"], cwd, output, receipt,
+                "inventory-quint-typecheck")
+    inv_tests = run_command([str(quint), "test", "InventoryFormal.qnt", "--backend=typescript",
+                             "--max-samples=1", f"--seed={SEED}"], cwd, output, receipt, "inventory-quint-tests")
+    if "6 passing" not in inv_tests or any(f"ok {name} passed 1 test(s)" not in inv_tests for name in INVENTORY_QUINT):
+        raise RuntimeError("inventory Quint deterministic tests incomplete")
+    inv_sim = run_command([str(quint), "run", "InventoryFormal.qnt", "--backend=typescript", "--invariant=safety",
+                           "--max-samples=1000", "--max-steps=40", f"--seed={SEED}", "--verbosity=1"],
+                          cwd, output, receipt, "inventory-quint-bounded-run")
+    if "[ok] No violation found" not in inv_sim:
+        raise RuntimeError("inventory Quint invariant check incomplete")
+    inv_trace = output / "inventory-negative.itf.json"
+    inv_trace.unlink(missing_ok=True)
+    inv_negative = run_command([str(quint), "run", "InventoryFormal.qnt", "--backend=typescript",
+                                "--step=unsafeStep", "--invariant=safety", "--max-samples=1",
+                                "--max-steps=1", f"--seed={SEED}", "--verbosity=2", "--out-itf", str(inv_trace)],
+                               cwd, output, receipt, "inventory-quint-negative", expected_failure=True)
+    require_inventory_counterexample(receipt["commands"][-1], inv_negative, inv_trace)
+    receipt["inventory"]["quint"] = {"status": "passed", "tests": sorted(INVENTORY_QUINT),
+                                     "seed": SEED, "max_samples": 1000, "max_steps": 40,
+                                     "unbounded_proof": False, "negative_control_sha256": sha256(inv_trace)}
     after = tool_fingerprint(lean, quint, node)
     receipt["tool_executables_unchanged"] = after == receipt["toolchains"]["files"]
     if not receipt["tool_executables_unchanged"]:
@@ -270,7 +343,7 @@ def verify(root: Path, output: Path) -> int:
     receipt = {"schema": "estate.formal-evidence.v1", "status": "running", "started_at_utc": now(),
                "evidence_only": True, "domain_acceptance_authority": False,
                "implementation_correspondence": "unproved", "hosted_job_conclusion_included": False,
-               "scope": "abstract formal-evidence lifecycle; not the Python auditor or estate-wide coverage",
+               "scope": "abstract formal-evidence lifecycle, inventory rank certificates and review lifecycle; not a Python refinement or estate-wide coverage",
                "source_digest_encoding": "SHA-256 of sorted path/bytes/sha256 records, compact JSON with sorted keys",
                "excluded_directories": sorted(SKIP_DIRS | {"formal/evidence"}),
                "excluded_suffixes": sorted(SKIP_SUFFIXES), "commands": []}
