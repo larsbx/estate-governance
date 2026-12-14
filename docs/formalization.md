@@ -125,3 +125,21 @@ estate-wide v3 adoption, or theorem/declaration/deployment admission authority.
 Every adopter must supply its own scoped Lean and Quint obligations and
 execution evidence. Files or a passing static manifest audit alone do not meet
 the execution requirement.
+
+## Master integration inventory scope
+
+The inventory lane adds three Lean files (`InventoryFormal.lean`,
+`InventoryVectors.lean`, `AuditInventory.lean`) and `InventoryFormal.qnt` to
+the required gate. It adds fourteen axiom-free endpoints: endpoint bounds,
+unknown endpoint rejection, nonempty path monotonicity, cycle rejection,
+observation invalidation, incomplete HOLD, exact review identity, step and reachable review-safety and
+authority preservation, and the two concrete ranked graph
+certificates. The Python inventory checks the generated vectors against the
+programme and source snapshot. This is finite instance correspondence, not
+arbitrary Python or Git implementation refinement.
+
+The separate Quint inventory model has six deterministic tests, 1,000 seeded
+traces of at most 40 transitions, and a required two-state counterexample to
+review of uncovered inventory. Review status is abstract and independently
+authenticated review is outside both models. See
+[the inventory boundary](architecture/integration-inventory-v1.md).

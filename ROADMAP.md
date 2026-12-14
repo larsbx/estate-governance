@@ -133,3 +133,13 @@ Run `python kernel/integration_programme.py` to reject graph cycles,
 dangling/duplicate references, incomplete obligations and blueprint drift.
 See the [integration architecture](docs/architecture/master-integration-programme-v1.md)
 for the adoption and evidence trust boundaries.
+
+### Inventory milestone: source candidate
+
+The [public inventory snapshot and formal lane](docs/architecture/integration-inventory-v1.md)
+provide exact public source anchors, ranked dependency certificates and
+review/drift controls. All restricted, external and deployed-state evidence
+remains HOLD until independently reconciled. The programme and BizKit
+consumer pin remain unchanged. This is initial inventory evidence, not a
+signed completion of the first milestone or authorization to promote later
+tasks.

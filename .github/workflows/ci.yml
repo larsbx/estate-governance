@@ -26,5 +26,7 @@ jobs:
         run: python kernel/ci_impact_policy.py --root . --check
       - name: Validate master programme and generated TaskCore blueprint
         run: python kernel/integration_programme.py
+      - name: Replay exact public inventory anchors (read-only Git objects)
+        run: python kernel/integration_inventory.py --fetch-public
       - name: Test repository-local and estate-wide governance
         run: python -m pytest

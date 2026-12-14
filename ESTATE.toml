@@ -81,16 +81,16 @@ acceptance_authority = true
 
 [[boundary]]
 id = "estate-contract-validation"
-implementation = ["kernel/audit_estate_layout.py", "kernel/audit_estate_registry.py", "kernel/ci_impact_policy.py", "kernel/integration_programme.py"]
+implementation = ["kernel/audit_estate_layout.py", "kernel/audit_estate_registry.py", "kernel/ci_impact_policy.py", "kernel/integration_programme.py", "kernel/integration_inventory.py"]
 contract = "docs/architecture/estate-repository-template-v3.md"
 
 [formalization]
 scope = "docs/formalization.md"
 gate = "tools/check_formal.py"
-implementation_paths = ["kernel/audit_estate_layout.py", "tools/check_formal.py"]
+implementation_paths = ["kernel/audit_estate_layout.py", "tools/check_formal.py", "kernel/integration_inventory.py", "kernel/integration_programme.py", "policy/integration/programme.json", "policy/integration/inventory/snapshot.json"]
 
 [formalization.lean]
-sources = ["formal/lean/EstateFormal.lean", "formal/lean/Audit.lean"]
+sources = ["formal/lean/EstateFormal.lean", "formal/lean/Audit.lean", "formal/lean/InventoryFormal.lean", "formal/lean/InventoryVectors.lean", "formal/lean/AuditInventory.lean"]
 toolchain = "leanprover/lean4:v4.34.1"
 obligations = [
   "EstateFormal.ready_requires_both",
@@ -102,15 +102,35 @@ obligations = [
   "EstateFormal.reachable_verified_requires_both",
   "EstateFormal.transition_preserves_authority",
   "EstateFormal.reachable_preserves_authority",
+  "InventoryFormal.accepted_edge",
+  "InventoryFormal.unknown_source_refused",
+  "InventoryFormal.unknown_target_refused",
+  "InventoryFormal.path_increases",
+  "InventoryFormal.cycle_refused",
+  "InventoryFormal.observation_invalidates_review",
+  "InventoryFormal.incomplete_not_ready",
+  "InventoryFormal.review_requires_current",
+  "InventoryFormal.step_preserves_authority",
+  "InventoryFormal.reachable_preserves_authority",
+    "InventoryFormal.step_preserves_review_safety",
+    "InventoryFormal.reachable_review_safe",
+  "InventoryVectors.components_certificate",
+  "InventoryVectors.tasks_certificate",
 ]
 
 [formalization.quint]
-sources = ["formal/quint/EstateFormal.qnt"]
+sources = ["formal/quint/EstateFormal.qnt", "formal/quint/InventoryFormal.qnt"]
 toolchain = "@informalsystems/quint@0.33.1"
 obligations = [
   "safety", "missingEvidenceTest", "bothChecksTest", "singleLaneTest",
   "staleSourceTest", "stalePolicyTest", "failedResultTest", "queuedResultTest",
   "authorityPreservedTest",
+  "unknownHoldTest",
+  "observedNotReviewedTest",
+  "reviewedWitnessTest",
+  "driftInvalidatesTest",
+  "inaccessibleInvalidatesTest",
+  "recoveryRequiresReviewTest",
 ]
 
 [migration]
